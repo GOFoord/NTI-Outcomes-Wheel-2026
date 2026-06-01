@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NTI Customer Outcomes Wheel · Draft v4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --color-background-primary:#ffffff;
+  --color-background-secondary:#f7f7f8;
+  --color-text-primary:#111827;
+  --color-text-secondary:#4b5563;
+  --color-text-tertiary:#9ca3af;
+  --color-border-secondary:#d1d5db;
+  --color-border-tertiary:#e5e7eb;
+  --border-radius-lg:10px;
+  --border-radius-md:7px;
+  --font-sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+body{
+  font-family:var(--font-sans);
+  background:#f3f4f6;
+  min-height:100vh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:32px 20px;
+}
+.container{
+  background:var(--color-background-primary);
+  border-radius:14px;
+  box-shadow:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06);
+  padding:28px 32px 24px;
+  max-width:860px;
+  width:100%;
+}
+.ws{cursor:pointer;transition:opacity .15s}
+.ws:hover{opacity:.82}
+.ws.dim{opacity:.25}
+.ocard{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:11px 13px;cursor:pointer;transition:background .15s;font-family:var(--font-sans)}
+.ocard:hover{background:var(--color-background-secondary)}
+.ocard.sel{border-width:1.5px;background:var(--color-background-secondary)}
+.vtab{padding:5px 14px;font-size:12px;border-radius:99px;cursor:pointer;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);background:transparent;transition:background .15s,color .15s;font-family:var(--font-sans)}
+.vtab.on{color:#ffffff;border-color:transparent}
+.etag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;font-weight:500;margin-bottom:9px;font-family:var(--font-sans)}
+.ei{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px;color:var(--color-text-secondary);line-height:1.5;font-family:var(--font-sans)}
+.ei:last-child{border-bottom:none}
+.ed{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:4px">
+  <div>
+    <div style="font-size:11px;font-weight:500;color:var(--color-text-tertiary);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px">NTI Customer Outcomes Wheel · Draft v4</div>
+    <div style="font-size:18px;font-weight:500;color:var(--color-text-primary)">What NTI contributes to making possible</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+    <span style="font-size:12px;color:var(--color-text-tertiary);margin-right:2px">Sector variant:</span>
+    <button class="vtab on" id="vaec" onclick="setVariant('aec')" style="background:#0F6E56">AEC</button>
+    <button class="vtab" id="vmfg" onclick="setVariant('mfg')">Manufacturing</button>
+  </div>
+</div>
+<div style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:20px">Outcomes 1–3 from CM breakout rooms · Outcomes 4–6 extended · Outcome 4 has AEC and MFG variants · For review with Lars and Torben</div>
+
+<div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
+<div style="flex-shrink:0">
+<svg id="wsvg" viewBox="0 0 300 300" width="260" role="img">
+<title>NTI Customer Outcomes — six segments</title>
+<desc>Six equal segments representing the customer outcomes NTI contributes to</desc>
+<path id="s0" class="ws" fill="#185FA5" d="M150,150 L150,20 A130,130 0 0 1 262.6,85 Z"/>
+<path id="s1" class="ws" fill="#3B6D11" d="M150,150 L262.6,85 A130,130 0 0 1 262.6,215 Z"/>
+<path id="s2" class="ws" fill="#854F0B" d="M150,150 L262.6,215 A130,130 0 0 1 150,280 Z"/>
+<path id="s3" class="ws" fill="#0F6E56" d="M150,150 L150,280 A130,130 0 0 1 37.4,215 Z"/>
+<path id="s4" class="ws" fill="#993C1D" d="M150,150 L37.4,215 A130,130 0 0 1 37.4,85 Z"/>
+<path id="s5" class="ws" fill="#534AB7" d="M150,150 L37.4,85 A130,130 0 0 1 150,20 Z"/>
+<circle cx="150" cy="150" r="53" fill="#ffffff" stroke="#d1d5db" stroke-width="0.5"/>
+<circle cx="150" cy="150" r="130" fill="none" stroke="#e5e7eb" stroke-width="0.5"/>
+<text x="150" y="145" text-anchor="middle" font-size="13" font-weight="500" fill="#111827" font-family="Inter, sans-serif">NTI</text>
+<text x="150" y="160" text-anchor="middle" font-size="10" fill="#6b7280" font-family="Inter, sans-serif">Outcomes</text>
+</svg>
+</div>
+<div style="flex:1;min-width:220px">
+  <div id="pp" style="color:var(--color-text-tertiary);font-size:13px;padding-top:14px;line-height:1.6">Select a segment or card below to explore enablers.</div>
+  <div id="pc" style="display:none">
+    <span id="ptag" class="etag"></span>
+    <div id="ptitle" style="font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px"></div>
+    <div id="psub" style="font-size:12px;color:var(--color-text-secondary);margin-bottom:10px;line-height:1.5"></div>
+    <div id="pex" style="font-size:12px;color:var(--color-text-secondary);background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;margin-bottom:12px;line-height:1.6;border-left:2px solid var(--color-border-secondary);font-style:italic"></div>
+    <div id="pen"></div>
+  </div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;margin-top:20px" id="cards"></div>
+
+<div style="margin-top:16px;padding-top:12px;border-top:0.5px solid var(--color-border-tertiary);font-size:11px;color:var(--color-text-tertiary);line-height:1.6">
+  Co-sell alignment and cross-functional collaboration added as explicit enablers across Outcomes 2, 3 and 5. Sustainability (Outcome 6) added as standalone given EU regulatory trajectory and investor ESG requirements. Possible further refinement: split Compliance into a regulated-sectors track once pipeline data confirms weight. Sector toggle on Outcome 4 designed for designer handoff — AEC and MFG variants are structurally identical, only the scenario and some enablers differ.
+</div>
+
+</div>
+
+<script>
+var variant='aec', act=null;
+
+var COMP={
+aec:{
+  sub:"AEC variant · BIM mandate, ISO 19650, public sector contract qualification",
+  ex:"A Nordic civil engineering firm cannot bid for public infrastructure contracts above €5M without demonstrable ISO 19650-compliant information management. 40% of their target pipeline requires it. Their current processes — files on local drives, inconsistent naming, manual handover — would fail a compliance audit today.",
+  enablers:[
+    {t:"Implement compliant information management to ISO 19650 and BIM mandate",r:"AEC / regulated sectors"},
+    {t:"Establish an audit-ready Common Data Environment",r:"AEC / CDE"},
+    {t:"Automate compliance documentation and handover reporting",r:"All regulated"},
+    {t:"Build team competency in regulatory requirements through structured training",r:"Training / Academy"},
+    {t:"Qualify for higher-value public sector and regulated contract work",r:"Commercial"},
+    {t:"Enable carbon and ESG data capture for project-level reporting",r:"EU markets"},
+    {t:"Standardise project delivery processes to pass external audit",r:"Process"}
+  ]
+},
+mfg:{
+  sub:"Manufacturing variant · Automotive supply chain, IATF 16949, Tier 1 customer requirements",
+  ex:"A precision-engineering manufacturer supplying to BMW and VW is required to demonstrate digital product traceability, IATF 16949 process documentation, and carbon footprint reporting per component. Without PLM and product data management capability, they risk losing preferred supplier status — a contract worth €8M annually.",
+  enablers:[
+    {t:"Implement digital product traceability across the manufacturing supply chain",r:"MFG / PLM"},
+    {t:"Standardise product data management to IATF 16949 / AS9100 requirements",r:"MFG / regulated"},
+    {t:"Automate compliance documentation and quality audit reporting",r:"All regulated"},
+    {t:"Integrate ERP and PLM systems for end-to-end process compliance",r:"Systems integration"},
+    {t:"Enable carbon footprint and ESG data capture per component",r:"EU markets / ESG"},
+    {t:"Build team competency in regulatory and quality management requirements",r:"Training / Academy"},
+    {t:"Retain and strengthen Tier 1 customer relationships through compliance",r:"Commercial"}
+  ]
+}
+};
+
+var BASE=[
+{id:0,label:"Protect and grow margin",fill:"#185FA5",tagBg:"#E6F1FB",tagColor:"#0C447C",
+ sub:"From all three rooms · Most consistently named outcome across the session",
+ ex:"A construction firm delivers projects on 18% tendered margin but closes at 6%. The CFO's annual priority is closing that gap without reducing competitiveness on price. The mechanism is rework, late design changes, and version-control failures at coordination stage.",
+ enablers:[
+  {t:"Reduce rework, remediation and cost of project failure",r:"R1, R2, R3"},
+  {t:"Standardise delivery processes across teams and geographies",r:"R1, R2"},
+  {t:"Build better insight through connected data and reporting",r:"R1, R2"},
+  {t:"Reduce dependency on specialist knowledge through process codification",r:"R1"},
+  {t:"Optimise use of existing and new technology investments",r:"R1, R2"},
+  {t:"Improve project financial visibility and forecasting accuracy",r:"R1"},
+  {t:"Enable evidence-based decision-making across delivery teams",r:"R2"}
+ ]},
+{id:1,label:"Deliver projects and products more efficiently",fill:"#3B6D11",tagBg:"#EAF4E0",tagColor:"#2A4F0C",
+ sub:"From Rooms 1 and 2 · Delivery efficiency and operational performance",
+ ex:"A mid-sized AEC firm is running 23 active projects across 4 countries. Coordination between design and engineering teams loses an average of 3.5 hours per team member per week to version conflicts, file search, and rework. At 80 people, that is 280 hours weekly — roughly 7 FTE — consumed by process failure.",
+ enablers:[
+  {t:"Eliminate version conflicts and coordination failures across disciplines",r:"R1, R2"},
+  {t:"Automate repetitive tasks and manual data transfer between systems",r:"R1, R2"},
+  {t:"Integrate systems and automate workflows across disciplines",r:"R1, R2"},
+  {t:"Enable cross-functional collaboration across design, engineering and project teams",r:"R2, R3 · co-sell"},
+  {t:"Simplify delivery through standard processes and templates",r:"R1"},
+  {t:"Drive effective adoption of existing and new software investments",r:"R1, R2"}
+ ]},
+{id:2,label:"Win more and compete stronger",fill:"#854F0B",tagBg:"#FAEEDA",tagColor:"#633806",
+ sub:"From Rooms 1 and 3 · Competitive positioning and pipeline growth",
+ ex:"A manufacturer is watching a competitor — half their size two years ago — win contracts they are losing. Their win rate on competitive tenders has dropped from 42% to 31% in 18 months. The gap is speed of response, quality of bid, and ability to demonstrate outcomes to procurement.",
+ enablers:[
+  {t:"Improve win rate and quality of competitive tender responses",r:"R3"},
+  {t:"Increase project pipeline capacity and sales cycle velocity",r:"R3"},
+  {t:"Leverage Autodesk co-sell, TAS alignment and ecosystem partnership",r:"Co-sell · Autodesk"},
+  {t:"Enable cross-functional collaboration between sales, delivery and CS teams",r:"Cross-functional"},
+  {t:"Build product development agility to respond faster to market demands",r:"R3"},
+  {t:"Develop local industry depth and thought leadership",r:"R2, R3"},
+  {t:"Attract and retain top engineering and commercial talent",r:"R3"}
+ ]},
+{id:3,label:"Meet regulatory demands and reduce compliance risk",fill:"#0F6E56",tagBg:"#E1F5EE",tagColor:"#085041",
+ sub:null,ex:null,enablers:null},
+{id:4,label:"Scale the business without scaling the risk",fill:"#993C1D",tagBg:"#FAECE7",tagColor:"#712B13",
+ sub:"Extended outcome · Grounded in Steve's PE investment example from the 6 May session",
+ ex:"A PE-backed engineering consultancy must double revenue in three years. Headcount grows from 180 to 300+. The risk is that delivery quality — currently built on the expertise of 12 senior engineers — does not scale with them. Onboarding takes 9–12 months to full productivity. The CEO's fear is not winning work; it is delivering it.",
+ enablers:[
+  {t:"Standardise delivery so quality scales with headcount, not just with people",r:"Process / IP"},
+  {t:"Compress time to onboard and activate new team members",r:"Training / Academy"},
+  {t:"Capture and codify institutional knowledge before it leaves",r:"Own IP"},
+  {t:"Automate repetitive tasks to free senior capacity for higher-value work",r:"Efficiency"},
+  {t:"Activate Autodesk partnership and ecosystem resources to accelerate growth",r:"Co-sell · Autodesk"},
+  {t:"Enable cross-functional leadership visibility across projects and performance",r:"Data / Analytics"},
+  {t:"Build a technology foundation that scales with the business",r:"Platform"}
+ ]},
+{id:5,label:"Reduce environmental impact and meet sustainability obligations",fill:"#534AB7",tagBg:"#EEEDFE",tagColor:"#3C3489",
+ sub:"New outcome · EU regulatory trajectory, investor ESG requirements and green finance access",
+ ex:"A UK developer is applying for green-labelled financing under the EU Taxonomy. Their lender requires whole-life carbon reporting, embodied carbon targets per project, and evidence of circular material use. Their current capability: none. A competitor has already achieved BREEAM Outstanding certification and is winning clients who require sustainability credentials.",
+ enablers:[
+  {t:"Enable whole-life and embodied carbon calculation and reporting",r:"AEC / MFG"},
+  {t:"Meet EU Taxonomy, BREEAM, LEED and sector sustainability frameworks",r:"Regulated sectors"},
+  {t:"Qualify for green finance, sustainability-linked loans and ESG investment",r:"Commercial"},
+  {t:"Build evidence base for supply chain decarbonisation requirements",r:"Supply chain"},
+  {t:"Embed sustainability metrics into project delivery and product design workflows",r:"Process"},
+  {t:"Support ESG board reporting with structured, auditable data",r:"Leadership / governance"},
+  {t:"Position the business as a sustainability leader in their market",r:"Competitive"}
+ ]}
+];
+
+function getOutcome(i){
+  if(i!==3) return BASE[i];
+  var o=Object.assign({},BASE[3]);
+  var v=COMP[variant];
+  o.sub=v.sub; o.ex=v.ex; o.enablers=v.enablers;
+  return o;
+}
+
+function pick(id){ act=(act===id)?null:id; redraw(); }
+
+function setVariant(v){
+  variant=v;
+  document.getElementById('vaec').classList.toggle('on',v==='aec');
+  document.getElementById('vmfg').classList.toggle('on',v==='mfg');
+  document.getElementById('vaec').style.background=v==='aec'?'#0F6E56':'transparent';
+  document.getElementById('vmfg').style.background=v==='mfg'?'#0F6E56':'transparent';
+  document.getElementById('vaec').style.color=v==='aec'?'#ffffff':'var(--color-text-secondary)';
+  document.getElementById('vmfg').style.color=v==='mfg'?'#ffffff':'var(--color-text-secondary)';
+  buildCards();
+  if(act!==null) showDetail(act);
+}
+
+function showDetail(id){
+  var o=getOutcome(id);
+  var tag=document.getElementById('ptag');
+  tag.textContent='Outcome '+(id+1)+' of 6'+(id===3?' · '+(variant==='aec'?'AEC':'Manufacturing'):'');
+  tag.style.background=o.tagBg; tag.style.color=o.tagColor;
+  document.getElementById('ptitle').textContent=o.label;
+  document.getElementById('psub').textContent=o.sub;
+  document.getElementById('pex').textContent=o.ex;
+  document.getElementById('pen').innerHTML=o.enablers.map(e=>
+    '<div class="ei"><div class="ed" style="background:'+o.fill+'"></div><div><span>'+e.t+'</span><span style="font-size:11px;color:var(--color-text-tertiary);margin-left:6px">'+e.r+'</span></div></div>'
+  ).join('');
+}
+
+function redraw(){
+  for(var i=0;i<6;i++) document.getElementById('s'+i).classList.toggle('dim',act!==null&&act!==i);
+  document.querySelectorAll('.ocard').forEach(function(c,i){ c.classList.toggle('sel',act===i); });
+  var pp=document.getElementById('pp'),pc=document.getElementById('pc');
+  if(act===null){ pp.style.display='block'; pc.style.display='none'; return; }
+  pp.style.display='none'; pc.style.display='block';
+  showDetail(act);
+}
+
+function buildCards(){
+  var el=document.getElementById('cards');
+  el.innerHTML=BASE.map(function(b,i){
+    var o=getOutcome(i);
+    var badge=i===3?'<span style="font-size:10px;padding:1px 6px;border-radius:99px;background:'+o.tagBg+';color:'+o.tagColor+';margin-left:5px;font-weight:500">'+(variant==='aec'?'AEC':'MFG')+'</span>':'';
+    return '<div class="ocard" id="c'+i+'" onclick="pick('+i+')" style="border-color:'+o.fill+'">'
+      +'<div style="display:flex;align-items:flex-start;gap:7px;margin-bottom:7px">'
+      +'<div style="width:8px;height:8px;border-radius:50%;background:'+o.fill+';flex-shrink:0;margin-top:3px"></div>'
+      +'<span style="font-size:12px;font-weight:500;color:var(--color-text-primary);line-height:1.4">'+o.label+badge+'</span>'
+      +'</div>'
+      +'<div style="font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">Top enablers</div>'
+      +'<div style="font-size:11px;color:var(--color-text-secondary);line-height:1.6">'
+      +o.enablers.slice(0,2).map(function(e){ return '<div>· '+e.t+'</div>'; }).join('')
+      +'<div style="color:var(--color-text-tertiary)">+ '+(o.enablers.length-2)+' more</div>'
+      +'</div></div>';
+  }).join('');
+}
+
+for(var i=0;i<6;i++)(function(idx){ document.getElementById('s'+idx).addEventListener('click',function(){ pick(idx); }); })(i);
+buildCards();
+</script>
+</body>
+</html>
